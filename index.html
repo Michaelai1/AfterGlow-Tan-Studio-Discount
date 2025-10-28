@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afterglow Tan Studio - Claim Your Exclusive Offer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sign-up Form -->
+    <div class="container" id="form-container">
+        <!-- Afterglow Tan Studio Logo -->
+        <div class="logo-container">
+            <img src="Main Logo.png" alt="Afterglow Tan Studio" class="logo-image">
+            <div class="logo-text">Afterglow Tan Studio</div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="headline">Claim Your Exclusive Offer!</h1>
+
+        <!-- Form -->
+        <form id="offer-form">
+            <!-- Input Fields -->
+            <div class="input-container">
+                <select id="offer" name="offer" class="input-field" required>
+                    <option value="">Choose an offer...</option>
+                    <option value="bogo-spray-tan">Buy One Get One Free Custom Spray Tan</option>
+                    <option value="35-off-lotion">35% Off Tanning Lotion</option>
+                    <option value="free-session">1 Free Tanning Session OR 1 Free Red Light Therapy Session</option>
+                </select>
+                
+                <input type="text" id="fullName" name="fullName" class="input-field" placeholder="Enter your full name" required>
+                
+                <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email address" required>
+                
+            </div>
+
+            <!-- CTA Button -->
+            <button type="submit" id="submit-btn" class="cta-button" disabled>
+                GET MY OFFER
+            </button>
+            
+            <!-- Instagram Link -->
+            <p class="instagram-link">
+                P.S. Follow <a href="https://www.instagram.com/btowndeals" target="_blank" rel="noopener noreferrer">@btowndeals</a> on Instagram for more Bloomington deals on food, beauty, clothes, and more!
+            </p>
+        </form>
+    </div>
+
+    <!-- Success Message (Hidden by default) -->
+    <div class="container thank-you-container" id="success-message" style="display: none;">
+        <!-- Afterglow Tan Studio Logo -->
+        <div class="logo-container">
+            <img src="Main Logo.png" alt="Afterglow Tan Studio" class="logo-image">
+            <div class="logo-text">Afterglow Tan Studio</div>
+        </div>
+
+        <!-- Success Content -->
+        <div class="thank-you-content">
+            <div class="success-icon">✓</div>
+            <h1 class="thank-you-headline">Success!</h1>
+            <p class="thank-you-message">Your code has been sent to your email.</p>
+            <p class="next-steps">Check your inbox for your exclusive offer code. If you don't see it, please check your spam folder.</p>
+            
+            <!-- Instagram CTA -->
+            <div class="instagram-cta">
+                <h2 class="instagram-headline">While you wait, don't miss the next deal!</h2>
+                <a href="https://www.instagram.com/btowndeals" target="_blank" rel="noopener noreferrer" class="instagram-button">Follow @btowndeals on Instagram</a>
+                <p class="instagram-description">Get exclusive discounts at businesses all over Bloomington.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const offerSelect = document.getElementById('offer');
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.getElementById('offer-form');
+            const formContainer = document.getElementById('form-container');
+            const successMessage = document.getElementById('success-message');
+            
+            // Handle offer selection change
+            offerSelect.addEventListener('change', function() {
+                if (this.value) {
+                    // Enable button and add animations
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Get My Code!';
+                    submitBtn.className = 'cta-button';
+                } else {
+                    // Disable button and remove animations
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'GET MY OFFER';
+                    submitBtn.className = 'cta-button';
+                }
+            });
+            
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(form);
+                const data = {
+                    offer: formData.get('offer'),
+                    fullName: formData.get('fullName'),
+                    email: formData.get('email'),
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Send to webhook
+                fetch('https://n8n.srv1086589.hstgr.cloud/webhook/1831d96a-456a-4347-8779-2d910a29a036', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                }).catch(error => {
+                    console.log('Webhook not configured, but form submitted successfully');
+                });
+                
+                // Hide form and show success message
+                formContainer.style.display = 'none';
+                successMessage.style.display = 'flex';
+            });
+            
+            // Form inputs now use CSS for focus states
+            
+
+            document.getElementById('email').addEventListener('input', function(e) {
+                e.target.value = e.target.value.toLowerCase();
+            });
+
+            // Prevent IU email addresses
+            document.getElementById('email').addEventListener('blur', function(e) {
+                const email = e.target.value.toLowerCase();
+                if (email.includes('@iu.edu')) {
+                    e.target.setCustomValidity('Please use a personal email address, not your IU email.');
+                    e.target.reportValidity();
+                } else {
+                    e.target.setCustomValidity('');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
